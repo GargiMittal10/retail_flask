@@ -5,12 +5,12 @@ app = Flask(__name__)
 app.secret_key = 'supersecretkey'  # Needed for sessions
 
 # Default MySQL config (no user logged in yet)
-app.config['MYSQL_HOST'] = 'sql12.freesqldatabase.com'
-app.config['MYSQL_USER'] = 'sql12807456'
-app.config['MYSQL_PASSWORD'] = 's3tjVdJrnJ'  # paste the actual password here
-app.config['MYSQL_DB'] = 'sql12807456'
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'admin_user'
+app.config['MYSQL_PASSWORD'] = 'admin123'
+app.config['MYSQL_DB'] = 'retail_store'
 app.config['MYSQL_PORT'] = 3306
-app.config['MYSQL_CONNECT_TIMEOUT'] = 30
+
 
 
 
@@ -259,4 +259,5 @@ def internal_error(e):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(debug=True)
+
