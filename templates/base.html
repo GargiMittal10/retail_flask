@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Retail Store{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        Retail Store Management System
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/invoices">Invoices</a></li>
+
+            {% if role in ['Admin', 'Cashier'] %}
+                <li><a href="/add_product">Add Product</a></li>
+                <li><a href="/add_customer">Add Customer</a></li>
+            {% endif %}
+
+            {% if role == 'Admin' %}
+                <li><a href="/add_invoice">Add Invoice</a></li>
+            {% endif %}
+
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Product{% endblock %}
+{% block content %}
+<h2>Add Product</h2>
+<form method="POST">
+    <label>Product Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Category:</label>
+    <input type="text" name="category" required>
+
+    <label>Price:</label>
+    <input type="number" name="price" step="0.01" required>
+
+    <label>Stock Quantity:</label>
+    <input type="number" name="stock_qty" required>
+
+    <button type="submit">Add Product</button>
+</form>
+<a href="/products" class="back-link">← Back to Products</a>
+{% endblock %}

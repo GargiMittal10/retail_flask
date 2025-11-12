@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ username }} ({{ role }})</h2>
+
+<p>Select an action from the navigation menu above.</p>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:30px;">
+    <div style="background:#2563eb; color:white; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h3>Products</h3>
+        <p><a href="/products" style="color:white; text-decoration:none;">View</a></p>
+    </div>
+
+    <div style="background:#3b82f6; color:white; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h3>Customers</h3>
+        <p><a href="/customers" style="color:white; text-decoration:none;">View</a></p>
+    </div>
+
+    <div style="background:#1e40af; color:white; padding:20px; border-radius:10px; width:200px; text-align:center;">
+        <h3>Invoices</h3>
+        <p><a href="/invoices" style="color:white; text-decoration:none;">View</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h2>Customers List ({{ role }})</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        {% if role == 'Admin' %}
+        <th>Action</th>
+        {% endif %}
+    </tr>
+
+    {% for c in customers %}
+    <tr>
+        <td>{{ c[0] }}</td>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>{{ c[3] }}</td>
+        {% if role == 'Admin' %}
+        <td>
+            <form action="/delete_customer/{{ c[0] }}" method="POST">
+                <button type="submit" onclick="return confirm('Delete this customer?');">Delete</button>
+            </form>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
