@@ -5,10 +5,14 @@ app = Flask(__name__)
 app.secret_key = 'supersecretkey'  # Needed for sessions
 
 # Default MySQL config (no user logged in yet)
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'admin_user'
-app.config['MYSQL_PASSWORD'] = 'admin123'
-app.config['MYSQL_DB'] = 'retail_store'
+app.config['MYSQL_HOST'] = 'sql12.freesqldatabase.com'
+app.config['MYSQL_USER'] = 'sql12807456'
+app.config['MYSQL_PASSWORD'] = 's3tjVdJrnJ'  # paste the actual password here
+app.config['MYSQL_DB'] = 'sql12807456'
+app.config['MYSQL_PORT'] = 3306
+app.config['MYSQL_CONNECT_TIMEOUT'] = 30
+
+
 
 mysql = MySQL(app)
 
@@ -245,6 +249,13 @@ def invoices():
     cur.close()
     return render_template('invoices.html', invoices=data, role=session['role'])
 
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
+@app.errorhandler(500)
+def internal_error(e):
+    return render_template('500.html'), 500
 
 
 if __name__ == "__main__":
